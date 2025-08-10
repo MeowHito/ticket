@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+        body {
+            font-family: 'Kanit', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-8 px-4 gradient-bg bg-gradient-to-r from-cyan-200 to-blue-900 ">
+    <div class="max-w-md mx-auto">
+        <div class="glass-effect">
+            <div class="bg-gray-200 rounded-2xl p-6 shadow-lg">
+                <form id="eventForm" class="space-y-4">
+                    <div>
+                        <h1 class="text-3xl font-semibold text-center">จองตั๋วกิจกรรม</h1>
+                        <p class="text-center text-gray-500">กรุณากรอกข้อมูลเพื่อจอง</p>
+                    </div><br>
+                    <div>
+                        <label class="block mb-2">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                        <input type="text" id="name" class="w-full p-2 border border-gray-300 rounded-lg
+                         focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="กรุณากรอกชื่อ-นามสกุล"
+                            pattern="^[ก-๙a-zA-Z\s]{2,}\s+[ก-๙a-zA-Z\s]{2,}.*$" required>
+                        <p class=" hidden text-sm text-red-500 p-1" id="nameError">ชื่อ-นามสกุลต้องมีอย่างน้อย2คำ</p>
+                        <p class="hidden text-sm text-green-500 p-1 " id="namePass">ชื่อ-นามสกุลของคุณถูกต้อง</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block mb-2">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                        <input type="text" id="tell" class="w-full p-2 border border-gray-300 rounded-lg
+                         focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="กรุณากรอกเบอร์โทรศัพท์"
+                            pattern="^0[0-9]{9}$" required>
+                        <p class=" hidden text-sm text-red-500 p-1" id="tellError">เบอร์โทรศัพท์ต้องมี10ตัวเลข</p>
+                        <p class="hidden text-sm text-green-500 p-1 " id="tellPass">เบอร์โทรศัพท์ของคุณถูกต้อง</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <label for="">ประเภทที่นั่ง <span class="text-red-500">*</span></label><br>
+                        <select id="seatType" class="w-full p-2 border border-gray-300 rounded-lg">
+                            <option class="text-gray-500" value="">--เลือกประเภทที่นั่ง--</option>
+                            <option value="normal">Standard</option>
+                            <option value="VIP">VIP</option>
+                            <option value="normal">Firstclass</option>
+                        </select>
+                        <p class="hidden text-sm text-red-500 p-1" id="seatTypeError">กรุณาเลือกประเภทที่นั่ง</p>
+                        <p class="hidden text-sm text-green-500 p-1" id="seatTypePass">ที่นั่งที่เลือกยืนยันสำเร็จ</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block mb-2">จำนวนตั๋ว <span class="text-red-500">*</span></label>
+                        <input type="number" id="count" min="1" max="10" class="w-full p-2 border border-gray-300 rounded-lg
+                         focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="กรุณากรอกจำนวนตั๋ว"
+                            pattern="^[1-9][0-9]*$" required>
+                        <p class="hidden text-sm text-red-500 p-1" id="countError">กรุณาใส่จำนวนตั๋ว 1-10</p>
+                        <p class="hidden text-sm text-green-500 p-1" id="countPass">จำนวนตั๋วยืนยันสำเร็จ</p>
+                    </div>
+
+                    <div class="bg-black text-white text-center p-2 rounded-lg mt-8 hover:bg-blue-900 ">
+                        <input type="submit" id="submited" class="w-full p-2"
+                        value="จองตั๋ว"/>
+                    </div>
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('eventForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            document.getElementById('nameError').classList.add('hidden');
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('tellError').classList.add('hidden');
+            document.getElementById('tellError').textContent = '';
+            document.getElementById('seatTypeError').classList.add('hidden');
+            document.getElementById('countError').classList.add('hidden');
+            document.getElementById('countError').textContent = '';
+            validateForm();
+        });
+
+        const name = document.getElementById('name').value.trim();
+        const tell = document.getElementById('tell').value.trim();
+        const seatType = document.getElementById('seatType').value;
+        const count = document.getElementById('count').value.trim();
+
+
+        let nameError = false;
+        let tellError = false;
+        let seatTypeError = false;
+        let countError = false;
+        document.getElementById('name').addEventListener('input', function () {
+            document.getElementById('namePass').classList.add('hidden');
+        });
+        document.getElementById('tell').addEventListener('input', function () {
+            document.getElementById('tellError').classList.add('hidden');
+        });
+        document.getElementById('seatType').addEventListener('change', function () {
+            document.getElementById('seatTypeError').classList.add('hidden');
+        });
+        document.getElementById('count').addEventListener('input', function () {
+            document.getElementById('countError').classList.add('hidden');
+        });
+        document.getElementById('submited').addEventListener('click', function () {
+            validateForm();
+        });
+        document.getElementById('eventForm').addEventListener('reset', function () {
+            document.getElementById('nameError').classList.add('hidden');
+            document.getElementById('tellError').classList.add('hidden');
+            document.getElementById('seatTypeError').classList.add('hidden');
+            document.getElementById('countError').classList.add('hidden');
+        });
+        document.getElementById('eventForm').addEventListener('submit', function () {
+            document.getElementById('name').value = '';
+            document.getElementById('tell').value = '';
+            document.getElementById('seatType').value = '';
+            document.getElementById('count').value = '';
+        });
+        document.getElementById('eventForm').addEventListener('reset', function () {
+            document.getElementById('name').value = '';
+            document.getElementById('tell').value = '';
+            document.getElementById('seatType').value = '';
+            document.getElementById('count').value = '';
+        });
+        // Function to validate the form
+
+       function validateForm() {
+    const name = document.getElementById('name').value.trim();
+    const tell = document.getElementById('tell').value.trim();
+    const seatType = document.getElementById('seatType').value;
+    const count = document.getElementById('count').value.trim();
+
+    let nameError = false;
+    let tellError = false;
+    let seatTypeError = false;
+    let countError = false;
+
+    if (!/^[ก-๙a-zA-Z\s]{2,}\s+[ก-๙a-zA-Z\s]{2,}.*$/.test(name)) {
+        document.getElementById('nameError').classList.remove('hidden');
+        document.getElementById('nameError').textContent = 'ชื่อ-นามสกุลต้องมีอย่างน้อย 2 คำ';
+        nameError = true;
+    } else {
+        document.getElementById('nameError').classList.add('hidden');
+        document.getElementById('namePass').classList.remove('hidden');
+        document.getElementById('namePass').textContent = 'ชื่อ-นามสกุลของคุณถูกต้อง';
+    }
+
+    if (!/^0[0-9]{9}$/.test(tell)) {
+        document.getElementById('tellError').classList.remove('hidden');
+        document.getElementById('tellError').textContent = 'เบอร์โทรศัพท์ต้องมี 10 ตัวเลข';
+        tellError = true;
+    } else {
+        document.getElementById('tellError').classList.add('hidden');
+        document.getElementById('tellPass').classList.remove('hidden');
+        
+        document.getElementById('tellPass').textContent = 'เบอร์โทรศัพท์ของคุณถูกต้อง';
+    }
+
+    if (seatType === '') {
+        document.getElementById('seatTypeError').classList.remove('hidden');
+        document.getElementById('seatTypeError').textContent = 'กรุณาเลือกประเภทที่นั่ง';
+        document.getElementById('seatTypePass').textContent = 'ที่นั่งที่เลือกยืนยันสำเร็จ';  
+        seatTypeError = true;
+    }else {
+        document.getElementById('seatTypeError').classList.add('hidden');
+        document.getElementById('seatTypePass').classList.remove('hidden');
+        document.getElementById('seatTypePass').textContent = 'ที่นั่งที่เลือกยืนยันสำเร็จ';
+    }
+
+    if (!/^[1-9][0-9]*$/.test(count) || count < 1 || count > 10) {
+        document.getElementById('countError').classList.remove('hidden');
+        document.getElementById('countError').textContent = 'กรุณาใส่จำนวนตั๋ว 1-10';
+        document.getElementById('countPass').textContent = 'จำนวนตั๋วยืนยันสำเร็จ';
+        countError = true;
+    }else {
+        document.getElementById('countError').classList.add('hidden');
+        document.getElementById('countPass').classList.remove('hidden');
+        document.getElementById('countPass').textContent = 'จำนวนตั๋วยืนยันสำเร็จ';
+    }
+
+    if (!nameError && !tellError && !seatTypeError && !countError) {
+        alert(`จองตั๋วสำเร็จ`);
+    }
+}
+
+    </script>
+</body>
+</html>
